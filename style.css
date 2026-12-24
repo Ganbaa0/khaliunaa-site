@@ -136,3 +136,17 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);f
 .card img:focus-visible {
     outline-offset: -4px
 }
+/* Давхардлын засвар: картын өндөр баганаа тэлэхгүй */
+.grid,.row{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{min-width:0;width:100%}
+#albums .card{aspect-ratio:4/5}
+.about .grid{grid-template-columns:minmax(0,1fr)!important}
+/* Илүү цэгцтэй харагдац */
+.card{box-shadow:0 14px 34px rgba(10,5,30,.3);outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
+.card::after{opacity:0;transition:opacity .25s}
+.card:hover::after{opacity:.6}
+.card span{font:500 26px "Cormorant Garamond",Georgia,serif;left:18px}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media (max-width:760px){.grid,.row{grid-template-columns:repeat(2,minmax(0,1fr))}.card span{font-size:21px}}
+.card span{transform:none}

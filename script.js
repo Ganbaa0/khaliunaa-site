@@ -44,7 +44,16 @@
         if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card img')) { e.preventDefault(); e.target.click() }
         if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus() }
     });
-    // Зураг томруулах
+    // Жинхэнэ имэйл оруулах хүртэл маягтын оронд залгах товч харуулна
+  if(!SITE.formKey&&SITE.email.indexOf('@example.com')>0){
+    em.parentNode.hidden=true;
+    var f0=document.getElementById('cf');
+    f0.hidden=true;
+    f0.insertAdjacentHTML('afterend','<a class="btn" href="tel:+976'+SITE.phone+'">Залгаж захиалах</a>');
+    f0.previousElementSibling.textContent='Зураг авалтын огноо, төрлөө утсаар хэлнэ үү.';
+  }
+
+  // Зураг томруулах
     var lb = document.getElementById('lb');
     document.addEventListener('click', function (e) {
         if (e.target.matches('.card img')) { lb.querySelector('img').src = e.target.src; lb.querySelector('img').alt = e.target.alt; }
