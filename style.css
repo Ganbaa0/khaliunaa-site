@@ -381,3 +381,37 @@ html{overflow-x:clip}
 
 .about-photo{min-width:0}
 .about-photo img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:18px}
+
+/* Independent, seamless loops */
+.seamless-board{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,20px);overflow:hidden}
+.seamless-track{display:flex;width:max-content;animation:seamless-scroll var(--row-duration,45s) linear infinite}
+.seamless-track.reverse{animation-direction:reverse}
+.seamless-group{
+ display:flex;flex:none;align-items:center;justify-content:space-around;
+ min-width:100vw;gap:clamp(10px,1.2vw,20px);padding-right:clamp(10px,1.2vw,20px)
+}
+.seamless-group .photo{flex:none;width:auto;position:relative}
+.seamless-group .photo img,.seamless-group .photo video{
+ display:block;width:auto;height:auto;max-height:min(24vh,300px);max-width:65vw;
+ object-fit:contain;border-radius:14px
+}
+.seamless-group .photo strong{display:none}
+@keyframes seamless-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .seamless-group .photo img,.seamless-group .photo video{max-height:22vh;max-width:76vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .seamless-track{animation:none}
+ .seamless-board{overflow-x:auto}
+ .seamless-group[aria-hidden=true]{display:none}
+}
+
+/* Seamless scrolling */
+.natural-track,.marquee-track{display:flex;width:max-content;gap:0}
+.natural-group{flex:0 0 auto;width:max-content;min-width:100vw;box-sizing:border-box}
+.natural-row{flex:1;justify-content:space-between}
+.natural-row .photo{flex:0 0 auto}
+.marquee-group{flex:0 0 auto;min-width:100vw;justify-content:space-around}
+@keyframes natural-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.natural-track{will-change:transform}
+@media(prefers-reduced-motion:reduce){.natural-track{will-change:auto}}
