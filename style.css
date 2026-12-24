@@ -147,3 +147,14 @@ header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-
   .hero-copy .hero-script{max-width:100%;margin-bottom:14px}
   .hero-copy .intro{font-size:14px}
 }
+
+/* Continuous horizontal typography */
+.strip{overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee-flow 28s linear infinite}
+.marquee-group{display:flex;align-items:center;flex-shrink:0;gap:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
+.marquee-group span{font-size:clamp(22px,4.5vw,64px);font-weight:750;line-height:1.15;letter-spacing:-.055em;white-space:nowrap;color:#f1eafa}
+.marquee-group b{font-size:clamp(18px,3vw,42px);color:#cbb4ff}
+@keyframes marquee-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip:hover .marquee-track{animation-play-state:paused}
+@media(max-width:760px){.strip{padding:12px 0}.marquee-track{animation-duration:20s}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.strip{overflow:auto}}
