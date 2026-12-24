@@ -23,3 +23,95 @@
 .filters button[aria-pressed=true]{background:var(--dark);border-color:var(--dark)}
 @media(max-width:760px){.hero-art{min-height:280px;max-height:380px}.orbit-frame{width:76px;left:-38px;top:-51px;transform:rotateY(calc(var(--i)*45deg)) translateZ(112px)}}
 @media(prefers-reduced-motion:reduce){.orbit{animation:none;transform:rotateX(-10deg) rotateY(20deg)}}
+
+/* Continuous violet studio backdrop */
+:root{
+  --paper:#171327;
+  --ink:#f0eafa;
+  --muted:#c1b7d7;
+  --line:#423657;
+  --accent:#a48cdb;
+  --dark:#6651a6;
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 18%,#392653 0,transparent 38%),
+    radial-gradient(ellipse at 90% 48%,#302343 0,transparent 42%),
+    radial-gradient(ellipse at 25% 82%,#29203d 0,transparent 45%),
+    #171327;
+  background-attachment:fixed;
+}
+header{background:#1d172f;border-color:var(--line)}
+.hero{
+  background:
+    radial-gradient(ellipse at 75% 30%,#493367 0,transparent 52%),
+    radial-gradient(ellipse at 4% 90%,#302044 0,transparent 48%);
+}
+.hero-art{background:radial-gradient(ellipse,#8e76be,#665396 65%,#46366c)}
+.art-caption{color:#f2eaff}
+.strip{background:linear-gradient(100deg,#332448,#4a356a,#332448);color:#e4d8fa}
+.alternate{background:linear-gradient(125deg,#211931,#2a203c 55%,#211931)}
+.about-mark{background:linear-gradient(135deg,#3c2b5b,#211831)}
+.logo span,.about-mark span{color:#b9a0f0}
+.dot{background:#b9a0f0}
+.primary,.contact-link,.filters button[aria-pressed=true]{background:#6651a6;color:#fff}
+.filters button[aria-pressed=true]{border-color:#a48cdb}
+.filters button{color:var(--ink)}
+#menu{color:var(--ink)}
+nav{background:transparent}
+@media(max-width:760px){nav{background:#211931}}
+.photo img,.empty{background-color:#2b223b}
+.skip{background:#302348;color:#fff}
+
+/* Small screens */
+@media(max-width:760px){
+  html{scroll-padding-top:72px}
+  body{background-attachment:scroll}
+  header{padding-top:env(safe-area-inset-top,0px)}
+  .wrap{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+  .bar{height:62px;gap:12px}
+  .logo{font-size:25px}
+  #menu{min-height:44px;padding:8px 18px}
+  nav{top:100%;padding:12px 18px 20px;gap:0;box-shadow:0 12px 24px #100b2080}
+  nav a{padding:12px 8px;min-height:44px}
+  nav .contact-link{text-align:center;margin-top:8px}
+  .hero{padding:38px 0 30px}
+  .hero-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-copy{min-width:0}
+  h1{font-size:clamp(48px,12vw,82px);margin:18px 0;letter-spacing:-.065em}
+  .hero-copy p{font-size:15px}
+  .primary{margin-top:18px;min-height:44px;align-items:center}
+  .hero-art{width:100%;aspect-ratio:1.25;min-height:220px;max-height:360px;padding:16px}
+  .orbit{top:44%}
+  .orbit-frame{width:clamp(48px,14vw,82px);left:calc(clamp(48px,14vw,82px) / -2);top:calc(clamp(48px,14vw,82px) / -1.5);transform:rotateY(calc(var(--i)*45deg)) translateZ(clamp(68px,21vw,120px))}
+  .art-caption{font-size:9px;bottom:12px;left:14px;right:14px}
+  .strip-inner{flex-wrap:wrap;justify-content:center;gap:6px 10px;font-size:9px;letter-spacing:.06em}
+  .section{padding-block:44px}
+  .section-head{margin-bottom:16px}
+  h2{font-size:clamp(36px,9vw,56px);overflow-wrap:anywhere}
+  .filters{gap:7px;margin-bottom:16px}
+  .filters button{min-height:40px;padding:7px 13px;font-size:14px}
+  .gallery,.stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .photo strong{font-size:15px;overflow-wrap:anywhere}
+  .story h3{font-size:19px}
+  .story p,.empty{font-size:14px}
+  .empty{padding:16px}
+  .about,.contact{grid-template-columns:minmax(0,1fr);gap:22px}
+  .about-mark{min-height:150px;font-size:110px}
+  .links a{gap:8px;font-size:14px}
+  footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  dialog{padding:10px}
+  dialog img{max-width:86vw;max-height:72vh}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:14px}
+  .gallery,.stories{grid-template-columns:1fr}
+  .hero-art{min-height:200px}
+}
+@media(hover:none){
+  .photo:active,.primary:active{opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .orbit{animation:none;transform:rotateX(-10deg) rotateY(20deg)}
+}
