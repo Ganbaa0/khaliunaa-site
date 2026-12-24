@@ -27,8 +27,10 @@ function render(){
 }
 render();
 categories.forEach(c=>{const el=document.createElement('div');el.className='story';const h=document.createElement('h3');h.textContent=c;el.append(h);const items=photos.filter(p=>p.category===c);if(items.length)items.forEach(p=>el.append(card(p)));else{const t=document.createElement('p');t.textContent='Зураг хараахан нэмээгүй.';el.append(t)}stories.append(el)});
-if(photos.length){const img=document.createElement('img');img.src=photos[0].src;img.alt='';img.onload=()=>document.getElementById('hero-art').classList.add('has-photo');img.onerror=()=>img.remove();document.querySelector('.art-frame').append(img)}
+const frames=[...document.querySelectorAll('.frame-art')];
+photos.forEach((photo,i)=>{if(!frames.length)return;const img=document.createElement('img');img.src=photo.src;img.alt='';img.onerror=()=>img.remove();frames[i%frames.length].append(img)});
 const links=document.getElementById('links');
 [['Утас',SITE.phone?'tel:+976'+SITE.phone:'',SITE.phone],['Instagram',SITE.instagram?'https://www.instagram.com/'+SITE.instagram:'',SITE.instagram],['Facebook',SITE.facebook,'Facebook'],['Имэйл',SITE.email&&!SITE.email.endsWith('@example.com')?'mailto:'+SITE.email:'',SITE.email]].forEach(([label,url,value])=>{if(!url)return;const a=document.createElement('a');a.href=url;a.textContent=label+' · '+value+' ↗';links.append(a)});
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
