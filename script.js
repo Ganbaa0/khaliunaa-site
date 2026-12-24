@@ -16,17 +16,30 @@ function card(photo){
  b.append(img,title);b.onclick=()=>{document.getElementById('viewer-img').src=photo.src;document.getElementById('viewer-img').alt=img.alt;document.getElementById('viewer-caption').textContent=title.textContent;viewer.showModal()};
  img.addEventListener('error',()=>b.remove());return b;
 }
+function flowingGallery(container,items){
+ container.replaceChildren();
+ if(!items.length){
+  const p=document.createElement('p');p.className='empty';p.textContent='Энэ ангилалд одоогоор зураг нэмээгүй байна.';container.append(p);return;
+ }
+ const track=document.createElement('div');track.className='photo-flow-track';
+ for(let copy=0;copy<2;copy++){
+  const group=document.createElement('div');group.className='photo-flow-group';
+  if(copy)group.setAttribute('aria-hidden','true');
+  items.forEach(photo=>{const item=card(photo);if(copy)item.tabIndex=-1;group.append(item)});
+  track.append(group);
+ }
+ track.style.setProperty('--flow-duration',Math.max(24,items.length*5)+'s');
+ container.append(track);
+}
 let active='Бүгд';
 function render(){
  filters.replaceChildren();
  ['Бүгд',...categories].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',String(c===active));b.onclick=()=>{active=c;render()};filters.append(b)});
- gallery.replaceChildren();
  const selected=photos.filter(p=>active==='Бүгд'||p.category===active);
- if(!selected.length){const p=document.createElement('p');p.className='empty';p.textContent='Энэ ангилалд одоогоор зураг нэмээгүй байна.';gallery.append(p)}
- else selected.forEach(p=>gallery.append(card(p)));
+ flowingGallery(gallery,selected);
 }
 render();
-categories.filter(c=>photos.some(p=>p.category===c)).forEach(c=>{const el=document.createElement('div');el.className='story';const h=document.createElement('h3');h.textContent=c;el.append(h);const items=photos.filter(p=>p.category===c);if(items.length)items.forEach(p=>el.append(card(p)));else{const t=document.createElement('p');t.textContent='Зураг хараахан нэмээгүй.';el.append(t)}stories.append(el)});
+flowingGallery(stories,photos.filter(p=>p.category==='Photo shoot'||p.category==='Videograph'));
 const frames=[...document.querySelectorAll('.frame-art')];
 photos.slice(0,frames.length).forEach((photo,i)=>{if(!frames.length)return;const img=document.createElement('img');img.src=photo.src;img.alt='';img.onerror=()=>img.remove();frames[i%frames.length].append(img)});
 const links=document.getElementById('links');
@@ -38,6 +51,7 @@ if(skills.length){
 }else{const empty=document.createElement('p');empty.className='empty';empty.textContent='Програмын жагсаалт хараахан нэмэгдээгүй.';skillList.append(empty)}
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
 
 
 
