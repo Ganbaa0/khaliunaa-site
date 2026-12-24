@@ -53,6 +53,13 @@
     f0.previousElementSibling.textContent='Зураг авалтын огноо, төрлөө утсаар хэлнэ үү.';
   }
 
+  // Байхгүй зургийг нууж, логогийн оронд нэрийг нь бичнэ
+  document.querySelectorAll('.card img,.fr img,.track.logos img').forEach(function(i){
+    function fail(){if(i.closest('.logos'))i.replaceWith(i.alt);else i.remove()}
+    i.addEventListener('error',fail);
+    if(i.complete&&!i.naturalWidth)fail();
+  });
+
   // Зураг томруулах
     var lb = document.getElementById('lb');
     document.addEventListener('click', function (e) {
