@@ -199,3 +199,9 @@ header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-
 @media(max-width:760px){
   .hero h1{font-size:clamp(30px,11.8cqw,70px)}
 }
+
+/* Preserve each image's original aspect ratio */
+.gallery,.stories{align-items:start}
+.photo img{aspect-ratio:auto;width:100%;height:auto;object-fit:contain;background:transparent}
+.frame-art img{object-fit:contain;background:#302344}
+#viewer-img{width:auto;height:auto;max-width:86vw;max-height:75vh;object-fit:contain}
