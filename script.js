@@ -32,14 +32,31 @@ function flowingGallery(container,items){
  container.append(track);
 }
 let active='Бүгд';
+function stillGallery(container,items){
+ container.replaceChildren();
+ if(!items.length){const p=document.createElement('p');p.className='empty';p.textContent='Энэ ангилалд одоогоор бүтээл нэмээгүй байна.';container.append(p);return}
+ const grid=document.createElement('div');grid.className='photo-masonry';
+ items.forEach(photo=>grid.append(card(photo)));container.append(grid);
+}
 function render(){
  filters.replaceChildren();
- ['Бүгд',...categories].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',String(c===active));b.onclick=()=>{active=c;render()};filters.append(b)});
+ ['Бүгд',...categories].forEach(c=>{
+  const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',String(c===active));
+  b.onclick=()=>{active=c;render()};filters.append(b)
+ });
  const selected=photos.filter(p=>active==='Бүгд'||p.category===active);
- flowingGallery(gallery,selected);
+ const related=selected.filter(p=>p.category==='Photo shoot'||p.category==='Videograph');
+ gallery.classList.toggle('is-flowing',active==='Бүгд');
+ stories.classList.toggle('is-flowing',active==='Бүгд');
+ if(active==='Бүгд'){
+  flowingGallery(gallery,selected);
+  flowingGallery(stories,related);
+ }else{
+  stillGallery(gallery,selected);
+  stillGallery(stories,related);
+ }
 }
 render();
-flowingGallery(stories,photos.filter(p=>p.category==='Photo shoot'||p.category==='Videograph'));
 const frames=[...document.querySelectorAll('.frame-art')];
 photos.slice(0,frames.length).forEach((photo,i)=>{if(!frames.length)return;const img=document.createElement('img');img.src=photo.src;img.alt='';img.onerror=()=>img.remove();frames[i%frames.length].append(img)});
 const links=document.getElementById('links');
@@ -51,6 +68,7 @@ if(skills.length){
 }else{const empty=document.createElement('p');empty.className='empty';empty.textContent='Програмын жагсаалт хараахан нэмэгдээгүй.';skillList.append(empty)}
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
 
 
 

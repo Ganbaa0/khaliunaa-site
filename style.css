@@ -235,3 +235,27 @@ header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-
   .photo-flow-group[aria-hidden=true]{display:none}
 }
 .photo-flow-group{min-width:100vw}
+
+/* Full-bleed motion only for All; natural layouts for individual categories */
+.gallery.is-flowing,.stories.is-flowing{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  overflow:hidden;
+}
+html{overflow-x:clip}
+.is-flowing .photo-flow-group{align-items:center;gap:clamp(16px,2.5vw,40px);padding-right:clamp(16px,2.5vw,40px)}
+.is-flowing .photo-flow-group .photo{width:auto;max-width:min(72vw,680px);flex:none}
+.is-flowing .photo-flow-group .photo img{
+  width:auto;height:auto;max-width:min(72vw,680px);max-height:min(55vh,520px);
+  object-fit:contain;background:transparent;border-radius:10px;
+}
+.photo-masonry{columns:3 260px;column-gap:22px}
+.photo-masonry .photo{width:100%;display:inline-block;break-inside:avoid;margin:0 0 22px}
+.photo-masonry .photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:10px;background:transparent}
+.photo-masonry .photo strong{padding:6px 2px}
+@media(max-width:760px){
+  .photo-masonry{columns:2 130px;column-gap:12px}
+  .photo-masonry .photo{margin-bottom:14px}
+  .is-flowing .photo-flow-group .photo img{max-width:76vw;max-height:42vh}
+}
+@media(prefers-reduced-motion:reduce){.gallery.is-flowing,.stories.is-flowing{overflow-x:auto}}
