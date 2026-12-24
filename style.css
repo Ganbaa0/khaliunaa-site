@@ -177,3 +177,25 @@ header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-
   .hero h1{font-size:clamp(34px,9.4vw,70px);white-space:normal}
   .hero-copy .hero-script{font-size:clamp(22px,5.5vw,38px)}
 }
+
+.skill-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill-item{display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(135deg,#302344,#211931)}
+.skill-item small{color:#c4a9ff;letter-spacing:.12em}
+.skill-item strong{font-size:clamp(18px,2vw,28px);overflow-wrap:anywhere}
+@media(max-width:760px){.skill-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.skill-item{padding:14px;gap:10px}nav{gap:12px}}
+@media(max-width:360px){.skill-list{grid-template-columns:1fr}}
+
+/* Balanced display proportions */
+.hero-copy{container-type:inline-size}
+.hero h1{font-size:clamp(30px,11.8cqw,100px);letter-spacing:-.065em}
+.hero-art{perspective:850px}
+.orbit-frame{
+  width:30cqw;
+  left:-15cqw;
+  top:-20cqw;
+  transform:rotateY(calc(var(--i)*45deg)) translateZ(34cqw);
+  border-radius:1.5cqw;
+}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(30px,11.8cqw,70px)}
+}
