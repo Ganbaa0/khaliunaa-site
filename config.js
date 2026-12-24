@@ -6,24 +6,6 @@ var SITE = {
   photos: [
   {
     "type": "video",
-    "title": "Biskrem ai video 06.09",
-    "src": "images/Ai Video/Biskrem ai video 06.09.mp4",
-    "category": "AI Video"
-  },
-  {
-    "type": "video",
-    "title": "final tvc biskrem",
-    "src": "images/Ai Video/final tvc biskrem.mp4",
-    "category": "AI Video"
-  },
-  {
-    "type": "video",
-    "title": "ny mendchilgee 45sek",
-    "src": "images/Ai Video/ny mendchilgee 45sek.mp4",
-    "category": "AI Video"
-  },
-  {
-    "type": "video",
     "title": "reel olala",
     "src": "images/Ai Video/reel olala.mp4",
     "category": "AI Video"
@@ -367,4 +349,5 @@ var SITE = {
 ],
   skills: ["Photoshop", "Illustrator", "After Effects", "Premiere Pro", "Figma", "Digital Art", "Vector Drawing", "ChatGPT", "Higgsfield"]
 };
+
 
