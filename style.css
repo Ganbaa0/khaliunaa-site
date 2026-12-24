@@ -115,3 +115,35 @@ nav{background:transparent}
 @media(prefers-reduced-motion:reduce){
   .orbit{animation:none;transform:rotateX(-10deg) rotateY(20deg)}
 }
+
+/* Full-screen editorial introduction */
+header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-index:8}
+.bar{height:74px}
+.logo,nav a{color:#fff;font-weight:700}
+.logo{text-transform:uppercase;font-size:21px;letter-spacing:-.05em}
+.contact-link{background:#6651a6}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px;background:radial-gradient(ellipse at 72% 35%,#78589d 0,transparent 44%),radial-gradient(ellipse at 24% 90%,#49305f 0,transparent 55%),#171327;isolation:isolate}
+.hero-layout{display:block;position:relative}
+.hero-copy{position:relative;z-index:2;pointer-events:none}
+.hero-copy a{pointer-events:auto}
+.hero-greeting,.hero-script{font:italic clamp(24px,4.4vw,70px)/1.15 Georgia,serif;letter-spacing:-.055em;color:#f1eafa}
+.hero h1{color:#fff;font-family:Arial,"Segoe UI",sans-serif;font-size:clamp(54px,10.8vw,168px);font-weight:800;line-height:.86;letter-spacing:-.075em;margin:10px 0 0;text-shadow:0 2px 28px #1b112d66}
+.hero-copy .hero-script{margin:0 0 22px;text-align:right;max-width:min(83%,1000px)}
+.hero-copy .intro{color:#e1d5ef;max-width:44ch;font-size:16px}
+.hero-art{position:absolute;z-index:0;right:0;top:50%;transform:translateY(-50%);width:46%;aspect-ratio:1;max-height:65svh;background:radial-gradient(ellipse,#a58bcc 0,#664b92 52%,#38254f 75%,transparent 100%);border-radius:50%;overflow:visible;opacity:.85}
+.hero-art .art-caption{display:none}
+.orbit{top:50%}
+.hero-layout.wrap{width:min(1320px,100%)}
+.hero:has(.frame-art img) .hero-art{opacity:1}
+@media(max-width:760px){
+  .bar{height:62px}
+  .logo{font-size:18px}
+  .hero{min-height:100svh;padding:100px 0 34px;align-items:flex-end}
+  .hero-layout{display:flex;flex-direction:column;gap:18px}
+  .hero-art{position:relative;right:auto;top:auto;transform:none;order:-1;width:100%;height:clamp(180px,52vw,320px);min-height:0;max-height:none;aspect-ratio:auto;border-radius:18px}
+  .hero-copy{width:100%}
+  .hero h1{font-size:clamp(38px,10.5vw,76px);line-height:.91;letter-spacing:-.065em}
+  .hero-greeting,.hero-script{font-size:clamp(23px,6vw,42px)}
+  .hero-copy .hero-script{max-width:100%;margin-bottom:14px}
+  .hero-copy .intro{font-size:14px}
+}
