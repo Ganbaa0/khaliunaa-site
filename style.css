@@ -378,3 +378,6 @@ html{overflow-x:clip}
  .strip:hover .marquee-track,.gallery:hover .natural-track,
  .gallery:hover .mosaic-track,.gallery:hover .photo-flow-track{animation:none}
 }
+
+.about-photo{min-width:0}
+.about-photo img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:18px}
