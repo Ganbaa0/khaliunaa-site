@@ -36,10 +36,16 @@
   ig.href='https://www.instagram.com/'+SITE.instagram;ig.querySelector('span').textContent='@'+SITE.instagram;
   if(SITE.facebook)fb.href=SITE.facebook;else fb.parentNode.hidden=true;
 
+  // Гараар зураг нээх, цэс хаах
+  document.querySelectorAll('.card img').forEach(function (i) { i.tabIndex = 0; i.setAttribute('role', 'button') });
+  document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card img')) { e.preventDefault(); e.target.click() }
+      if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus() }
+  });
   // Зураг томруулах
   var lb=document.getElementById('lb');
   document.addEventListener('click',function(e){
-    if(e.target.matches('.card img')){lb.querySelector('img').src=e.target.src;lb.showModal()}
+      if (e.target.matches('.card img')) { lb.querySelector('img').src = e.target.src; lb.querySelector('img').alt = e.target.alt; }
   });
   lb.addEventListener('click',function(){lb.close()});
 

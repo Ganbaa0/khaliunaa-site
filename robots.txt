@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khaliunaa.ganbaatar-ganbaa1128.workers.dev/sitemap.xml

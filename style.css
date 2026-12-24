@@ -118,3 +118,21 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--muted);f
 #lb img{display:block;max-width:94vw;max-height:82vh;margin:0 auto 12px}
 #lb button{font:inherit;padding:8px 24px;border-radius:999px;border:0;cursor:pointer}
 
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 10px 16px;
+    border-radius: 8px
+}
+
+    .skip:focus {
+        top: 12px
+    }
+
+.card img:focus-visible {
+    outline-offset: -4px
+}
