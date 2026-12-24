@@ -5,7 +5,7 @@ nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
 const categories=['Poster','Reel video','AI Poster','AI Video','Photo shoot','Videograph'];
 const photos=Array.isArray(SITE.photos)?SITE.photos:[];
-const gallery=document.getElementById('gallery'),filters=document.getElementById('filters'),stories=document.getElementById('stories');
+const gallery=document.getElementById('gallery'),filters=document.getElementById('filters');
 const viewer=document.getElementById('viewer');
 document.getElementById('close').onclick=()=>viewer.close();
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
@@ -45,15 +45,15 @@ function render(){
   b.onclick=()=>{active=c;render()};filters.append(b)
  });
  const selected=photos.filter(p=>active==='Бүгд'||p.category===active);
- const related=selected.filter(p=>p.category==='Photo shoot'||p.category==='Videograph');
+
  gallery.classList.toggle('is-flowing',active==='Бүгд');
- stories.classList.toggle('is-flowing',active==='Бүгд');
+
  if(active==='Бүгд'){
   flowingGallery(gallery,selected);
-  flowingGallery(stories,related);
+
  }else{
   stillGallery(gallery,selected);
-  stillGallery(stories,related);
+
  }
 }
 render();
@@ -68,6 +68,7 @@ if(skills.length){
 }else{const empty=document.createElement('p');empty.className='empty';empty.textContent='Програмын жагсаалт хараахан нэмэгдээгүй.';skillList.append(empty)}
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
 
 
 
