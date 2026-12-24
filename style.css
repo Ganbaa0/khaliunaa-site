@@ -328,3 +328,43 @@ html{overflow-x:clip}
 @media(max-width:760px){
  .hero-art{width:min(90%,390px);border-radius:0}
 }
+
+/* Natural proportions in the moving collection */
+.natural-track{display:flex;width:max-content;animation:natural-scroll var(--natural-duration,60s) linear infinite}
+.natural-group{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,20px);padding-right:clamp(10px,1.2vw,20px);min-width:100vw}
+.natural-row{display:flex;align-items:center;gap:clamp(10px,1.2vw,20px)}
+.natural-row .photo{position:relative;flex:none;width:auto;overflow:hidden;border-radius:14px}
+.natural-row .photo img,.natural-row .photo video{
+ display:block;width:auto;height:auto;max-height:min(24vh,300px);max-width:65vw;
+ object-fit:contain;border-radius:14px;
+}
+.natural-row .photo strong{
+ position:absolute;bottom:0;left:0;right:0;margin:0;padding:20px 12px 8px;
+ background:linear-gradient(transparent,#171327bb);color:white;opacity:0;font-size:14px;
+}
+.natural-row .photo:hover strong,.natural-row .photo:focus-visible strong{opacity:1}
+.gallery:hover .natural-track,.gallery:focus-within .natural-track{animation-play-state:paused}
+@keyframes natural-scroll{to{transform:translateX(-50%)}}
+.photo-masonry .photo video{display:block;width:100%;height:auto;border-radius:10px}
+#viewer video{display:block;max-width:86vw;max-height:75vh}
+#viewer img[hidden]{display:none}
+
+/* More separation between the rotating frames */
+.hero-art{perspective:1250px}
+.orbit-frame{
+ width:30cqw;left:-15cqw;top:-20cqw;
+ transform:rotateY(calc(var(--i)*45deg)) translateZ(40cqw);
+}
+@media(max-width:760px){
+ .natural-row .photo img,.natural-row .photo video{max-height:22vh;max-width:76vw}
+ .hero-art{width:min(94%,420px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .natural-track{animation:none}
+ .natural-group[aria-hidden=true]{display:none}
+ .gallery.is-flowing{overflow-x:auto}
+}
+
+.skill-icon img{display:block;width:clamp(24px,75%,54px);max-width:100%;height:auto;filter:grayscale(1);transition:filter .2s}
+.skill-icon:hover img{filter:grayscale(0)}
+@media(max-width:760px){.skill-icon img{width:100%;max-width:38px}}
