@@ -304,3 +304,27 @@ html{overflow-x:clip}
  .skill-icon svg{width:100%;max-width:38px}
 }
 @media(prefers-reduced-motion:reduce){.skill-icon{transition:none}}
+
+/* Open 3D display */
+.hero-art{
+ background:none;
+ border-radius:0;
+ overflow:visible;
+ perspective:1100px;
+ max-width:760px;
+ width:100%;
+}
+.orbit-frame{
+ width:34cqw;
+ left:-17cqw;
+ top:-22.67cqw;
+ transform:rotateY(calc(var(--i)*45deg)) translateZ(34cqw);
+ border-radius:1.4cqw;
+}
+@media(min-width:761px){
+ .hero-layout.wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .hero-art{width:100%;max-width:760px}
+}
+@media(max-width:760px){
+ .hero-art{width:min(90%,390px);border-radius:0}
+}
