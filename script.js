@@ -31,6 +31,19 @@ function flowingGallery(container,items){
  track.style.setProperty('--flow-duration',Math.max(24,items.length*5)+'s');
  container.append(track);
 }
+function mosaicGallery(container,items){
+ container.replaceChildren();
+ if(!items.length){stillGallery(container,items);return}
+ const track=document.createElement('div');track.className='mosaic-track';
+ for(let copy=0;copy<2;copy++){
+  const grid=document.createElement('div');grid.className='mosaic-grid';
+  if(copy)grid.setAttribute('aria-hidden','true');
+  items.forEach(photo=>{const tile=card(photo);if(copy)tile.tabIndex=-1;grid.append(tile)});
+  track.append(grid);
+ }
+ track.style.setProperty('--mosaic-duration',Math.max(35,items.length*4)+'s');
+ container.append(track);
+}
 let active='Бүгд';
 function stillGallery(container,items){
  container.replaceChildren();
@@ -49,7 +62,7 @@ function render(){
  gallery.classList.toggle('is-flowing',active==='Бүгд');
 
  if(active==='Бүгд'){
-  flowingGallery(gallery,selected);
+  mosaicGallery(gallery,selected);
 
  }else{
   stillGallery(gallery,selected);
@@ -63,11 +76,27 @@ const links=document.getElementById('links');
 [['Утас',SITE.phone?'tel:+976'+SITE.phone:'',SITE.phone],['Instagram',SITE.instagram?'https://www.instagram.com/'+SITE.instagram:'',SITE.instagram],['Facebook',SITE.facebook,'Facebook'],['Имэйл',SITE.email&&!SITE.email.endsWith('@example.com')?'mailto:'+SITE.email:'',SITE.email]].forEach(([label,url,value])=>{if(!url)return;const a=document.createElement('a');a.href=url;a.textContent=label+' · '+value+' ↗';links.append(a)});
 const skillList=document.getElementById('skill-list');
 const skills=Array.isArray(SITE.skills)?SITE.skills:[];
-if(skills.length){
- skills.forEach((skill,i)=>{const item=document.createElement('div');item.className='skill-item';const n=document.createElement('small');n.textContent=String(i+1).padStart(2,'0');const name=document.createElement('strong');name.textContent=skill;item.append(n,name);skillList.append(item)});
-}else{const empty=document.createElement('p');empty.className='empty';empty.textContent='Програмын жагсаалт хараахан нэмэгдээгүй.';skillList.append(empty)}
+const icons={
+ 'Photoshop':'<rect x="3" y="3" width="42" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="24" y="32" text-anchor="middle" font-size="23" font-weight="700" fill="currentColor">Ps</text>',
+ 'Illustrator':'<rect x="3" y="3" width="42" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="24" y="32" text-anchor="middle" font-size="23" font-weight="700" fill="currentColor">Ai</text>',
+ 'After Effects':'<rect x="3" y="3" width="42" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="24" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Ae</text>',
+ 'Premiere Pro':'<rect x="3" y="3" width="42" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="24" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Pr</text>',
+ 'Figma':'<path fill="currentColor" d="M24 3H16a8 8 0 0 0 0 16h8V3zm0 0v16h8a8 8 0 0 0 0-16h-8zm0 16h-8a8 8 0 0 0 0 16h8V19zm0 8a8 8 0 1 0 16 0 8 8 0 0 0-16 0zm0 8h-8a8 8 0 1 0 8 8v-8z"/>',
+ 'Digital Art':'<path d="M8 38l8-20L36 5l7 7-13 20-22 6z M16 18l14 14 M8 38l14-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+ 'Vector Drawing':'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M7 36C7 5 41 5 41 36 M7 13h34 M12 13v13 M36 13v13"/><rect x="3" y="32" width="8" height="8"/><rect x="37" y="32" width="8" height="8"/><rect x="20" y="9" width="8" height="8" fill="#302344"/></g>',
+ 'ChatGPT':'',
+ 'Higgsfield':'<path d="M8 8v32 M40 8v32 M8 24h32 M17 8v32 M31 8v32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+};
+icons.ChatGPT=Array.from({length:6},(_,i)=>'<ellipse cx="24" cy="15" rx="9" ry="12" transform="rotate('+(i*60)+' 24 24)" fill="none" stroke="currentColor" stroke-width="2.8"/>').join('');
+skills.forEach(name=>{
+ const item=document.createElement('div');item.className='skill-icon';item.setAttribute('role','img');item.setAttribute('aria-label',name);
+ item.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+(icons[name]||'<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/>')+'</svg>';
+ skillList.append(item);
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
+
 
 
 

@@ -259,3 +259,48 @@ html{overflow-x:clip}
   .is-flowing .photo-flow-group .photo img{max-width:76vw;max-height:42vh}
 }
 @media(prefers-reduced-motion:reduce){.gallery.is-flowing,.stories.is-flowing{overflow-x:auto}}
+
+/* Rounded mosaic collection */
+.mosaic-track{display:flex;width:max-content;animation:mosaic-scroll var(--mosaic-duration,50s) linear infinite}
+.mosaic-grid{
+  flex:none;width:100vw;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-rows:clamp(130px,14vw,260px);gap:10px;padding:0 16px 0 8px;
+}
+.mosaic-grid .photo{position:relative;overflow:hidden;border-radius:18px;width:100%;height:100%;grid-column:span 3;background:#29213b}
+.mosaic-grid .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;transition:transform .35s ease}
+.mosaic-grid .photo strong{
+ position:absolute;bottom:0;left:0;right:0;margin:0;padding:24px 14px 12px;
+ color:white;background:linear-gradient(transparent,#171327cc);opacity:0;transition:opacity .2s;font-size:15px
+}
+.mosaic-grid .photo:hover img{transform:scale(1.035)}
+.mosaic-grid .photo:hover strong,.mosaic-grid .photo:focus-visible strong{opacity:1}
+.mosaic-grid .photo:nth-child(12n+1),.mosaic-grid .photo:nth-child(12n+5),
+.mosaic-grid .photo:nth-child(12n+7),.mosaic-grid .photo:nth-child(12n+9){grid-column:span 3}
+.mosaic-grid .photo:nth-child(12n+2),.mosaic-grid .photo:nth-child(12n+3),
+.mosaic-grid .photo:nth-child(12n+4),.mosaic-grid .photo:nth-child(12n+6),
+.mosaic-grid .photo:nth-child(12n+8),.mosaic-grid .photo:nth-child(12n+10){grid-column:span 2}
+.mosaic-grid .photo:nth-child(12n+11),.mosaic-grid .photo:nth-child(12n+12){grid-column:span 6}
+.gallery.is-flowing:hover .mosaic-track,.gallery.is-flowing:focus-within .mosaic-track{animation-play-state:paused}
+@keyframes mosaic-scroll{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .mosaic-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(115px,32vw,220px);gap:8px;padding-inline:4px 12px}
+ .mosaic-grid .photo:nth-child(n){grid-column:span 2;border-radius:12px}
+ .mosaic-grid .photo:nth-child(5n+1){grid-column:span 3}
+ .mosaic-grid .photo:nth-child(5n+2){grid-column:span 1}
+}
+@media(prefers-reduced-motion:reduce){
+ .mosaic-track{animation:none;width:100%}
+ .mosaic-grid{width:100%}
+ .mosaic-grid[aria-hidden=true]{display:none}
+}
+
+/* Single-row monochrome skill icons */
+.skill-list{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(4px,1.5vw,24px)}
+.skill-icon{display:grid;place-items:center;flex:1 1 0;min-width:0;max-width:76px;aspect-ratio:1;color:#a9a6b3;transition:color .2s,transform .2s}
+.skill-icon svg{display:block;width:clamp(24px,75%,54px);height:auto;max-width:100%}
+.skill-icon:hover{color:#eeeaf4;transform:translateY(-3px)}
+@media(max-width:760px){
+ .skill-list{gap:4px}
+ .skill-icon svg{width:100%;max-width:38px}
+}
+@media(prefers-reduced-motion:reduce){.skill-icon{transition:none}}
