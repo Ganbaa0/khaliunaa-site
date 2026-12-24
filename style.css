@@ -368,3 +368,13 @@ html{overflow-x:clip}
 .skill-icon img{display:block;width:clamp(24px,75%,54px);max-width:100%;height:auto;filter:grayscale(1);transition:filter .2s}
 .skill-icon:hover img{filter:grayscale(0)}
 @media(max-width:760px){.skill-icon img{width:100%;max-width:38px}}
+
+/* Keep the galleries and typography moving on pointer hover */
+.strip:hover .marquee-track,
+.gallery:hover .natural-track,
+.gallery:hover .mosaic-track,
+.gallery:hover .photo-flow-track{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){
+ .strip:hover .marquee-track,.gallery:hover .natural-track,
+ .gallery:hover .mosaic-track,.gallery:hover .photo-flow-track{animation:none}
+}
